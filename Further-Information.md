@@ -10,7 +10,15 @@ Serverless frameworks are the natural way to run LAN outside the cloud.  As IoT 
 
 ![](https://github.com/serverless-net/serverlessnet/blob/master/IMG_2432.png)
 
+### Containernet
 
+### OpenWhisk
+
+### UI
+
+### UI API
+
+### SQL Database
 
 ## High-Level Setup
 
@@ -18,11 +26,11 @@ First, we run a setup script to initialize Containernet.  This allows us to use 
 Next, we clear all existing actions that OpenWhisk may be running at that time.  Then, we choose any of our custom actions for OpenWhisk to run.
 Last, we create the Docker containers for the database and UI API with their respective Dockerfiles, and launch the UI on our local machine.
 
-## External Resources
+## Issues Encountered
 
-Containernet
-OpenWhisk
-Docker
+We decided to use Containernet instead of Mininet because Containernet provides us with the capability of using Docker containers as hosts in the emulated network.  We have also decided to use OpenWhisk instead of OpenLambda.  This is because OpenLambda does not seem to be in active development, and OpenWhisk is the industry standard.  We also ran into installation issues for OpenWhisk on Debian, thus we have a native installation on Ubuntu.
+
+## Future Work
 
 ## Getting Started
 
@@ -80,9 +88,9 @@ Add additional notes about how to deploy this on a live system
 
 ## Built With
 
-* [Dropwizard](http://www.dropwizard.io/1.0.2/docs/) - The web framework used
-* [Maven](https://maven.apache.org/) - Dependency Management
-* [ROME](https://rometools.github.io/rome/) - Used to generate RSS Feeds
+* [Containernet](https://containernet.github.io/) - Mininet Network Emulator
+* [Docker](https://www.docker.com/) - Docker containers
+* [OpenWhisk](https://openwhisk.apache.org/) - Used to run lambda functions
 
 ## Contributing
 
@@ -90,11 +98,12 @@ Please read [CONTRIBUTING.md](https://gist.github.com/PurpleBooth/b24679402957c6
 
 ## Versioning
 
-We use [SemVer](http://semver.org/) for versioning. For the versions available, see the [tags on this repository](https://github.com/your/project/tags). 
+
 
 ## Authors
 
-* **Billie Thompson** - *Initial work* - [PurpleBooth](https://github.com/PurpleBooth)
+* **Jessica Huynh** (https://github.com/jessicah25)
+* **Jerry Lin** (https://github.com/)
 
 See also the list of [contributors](https://github.com/your/project/contributors) who participated in this project.
 
@@ -104,6 +113,4 @@ This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md
 
 ## Acknowledgments
 
-* Hat tip to anyone whose code was used
-* Inspiration
-* etc
+* Jan Janak and Pekka Karhula
