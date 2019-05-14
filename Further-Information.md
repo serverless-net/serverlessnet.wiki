@@ -12,13 +12,27 @@ Serverless frameworks are the natural way to run LAN outside the cloud.  As IoT 
 
 ### Containernet
 
+Containernet consists of a controller and a Mininet switch that controls any number of buttons, actuators, and one relayer.  These buttons act as the "on and off switches" for the actuators, and the relayer uses the information from the buttons to trigger OpenWhisk tasks, the results of which will be sent to the actuators.  The actuators will then send their updated states to the UI API, as will be discussed below.
+
 ### OpenWhisk
+
+The OpenWhisk module consists of several workers executing custom lambda functions.  This module does the heavy computing for the switches and actuators.
+
+### The Relayer Architecture
+
+One of the main issues of OpenWhisk is that it is not containerizable.  OpenWhisk consists of many containers, and having nested Docker containers is not ideal.  OpenWhisk is also extremely hard to scale due to the multitude of containers.  Therefore, we decided to create one instance of OpenWhisk running separately from our general architecture, which will be accessed only through our relayer.  A side effect to this is that the computing instance can be modularized, and this instance of OpenWhisk can be replaced with any other computing instances.
 
 ### UI
 
+The UI is a Flask application run on the local machine.  This UI provides visualizations of simple switches and actuators (denoted by circles), and updates the actuators accordingly when its corresponding switch is pressed.  When the switch is pressed, a post request, with the port number of the switch, is sent to the UI API.  The UI also polls the SQL DB every second to receive information on how to change the actuator, for example, turning it from red to black depending on its current state.
+
 ### UI API
 
-### SQL Database
+The UI API is a containerized Flask application that acts as the communicator between the UI, Containernet, and SQL DB.  This API receives the state information from the actuators, and sends a post request to the SQL DB to update the state in the table.  When the UI API receives a post request from the UI, it will forward the information to Containernet for processing.
+
+### SQL DB
+
+The SQL Database is a containerized Flask application whose purpose is to access and update the database file that was initialized with its Docker container.  
 
 ## High-Level Setup
 
@@ -32,73 +46,13 @@ We decided to use Containernet instead of Mininet because Containernet provides 
 
 ## Future Work
 
-## Getting Started
-
-These instructions will get you a copy of the project up and running on your local machine for development and testing purposes. See deployment for notes on how to deploy the project on a live system.
-
-### Prerequisites
-
-What things you need to install the software and how to install them
-
-```
-Give examples
-```
-
-### Installing
-
-A step by step series of examples that tell you how to get a development env running
-
-Say what the step will be
-
-```
-Give the example
-```
-
-And repeat
-
-```
-until finished
-```
-
-End with an example of getting some data out of the system or using it for a little demo
-
-## Running the tests
-
-Explain how to run the automated tests for this system
-
-### Break down into end to end tests
-
-Explain what these tests test and why
-
-```
-Give an example
-```
-
-### And coding style tests
-
-Explain what these tests test and why
-
-```
-Give an example
-```
-
-## Deployment
-
-Add additional notes about how to deploy this on a live system
+We hope others can adopt this system to create custom IoT network initializations and message types including fanout, topics, and headers.
 
 ## Built With
 
 * [Containernet](https://containernet.github.io/) - Mininet Network Emulator
 * [Docker](https://www.docker.com/) - Docker containers
 * [OpenWhisk](https://openwhisk.apache.org/) - Used to run lambda functions
-
-## Contributing
-
-Please read [CONTRIBUTING.md](https://gist.github.com/PurpleBooth/b24679402957c63ec426) for details on our code of conduct, and the process for submitting pull requests to us.
-
-## Versioning
-
-
 
 ## Authors
 
@@ -113,4 +67,5 @@ This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md
 
 ## Acknowledgments
 
-* Jan Janak and Pekka Karhula
+* Jan Janak
+* Pekka Karhula
