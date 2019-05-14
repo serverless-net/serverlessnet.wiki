@@ -10,7 +10,19 @@ Serverless frameworks are the natural way to run LAN outside the cloud.  As IoT 
 
 ![](https://github.com/serverless-net/serverlessnet/blob/master/IMG_2432.png)
 
-## Features
+
+
+## High-Level Setup
+
+First, we run a setup script to initialize Containernet.  This allows us to use docker containers as hosts in the topology.  Then, we initialize any number of buttons and actuators with a program.  These button and actuator connections will be written to a json file, which will be fetched by both the database and the UI in their initializations.  
+Next, we clear all existing actions that OpenWhisk may be running at that time.  Then, we choose any of our custom actions for OpenWhisk to run.
+Last, we create the Docker containers for the database and UI API with their respective Dockerfiles, and launch the UI on our local machine.
+
+## External Resources
+
+Containernet
+OpenWhisk
+Docker
 
 ## Getting Started
 
